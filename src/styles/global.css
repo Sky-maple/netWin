@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--nl-bg-canvas);
+  color: var(--nl-text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.nl-card {
+  background: var(--nl-bg-surface);
+  border: 1px solid var(--nl-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--nl-shadow);
+}
+
+.nl-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.nl-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nl-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nl-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 22px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.nl-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nl-page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nl-page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--nl-text-secondary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nl-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--nl-text-muted);
+}

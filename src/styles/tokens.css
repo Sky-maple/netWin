@@ -1,0 +1,56 @@
+:root {
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+}
+
+html.dark {
+  --nl-bg-canvas: #0b1120;
+  --nl-bg-surface: #111827;
+  --nl-bg-elevated: #172135;
+  --nl-bg-sidebar: #090e1a;
+  --nl-bg-terminal: #070b14;
+  --nl-border: #1e293b;
+  --nl-border-strong: #334155;
+  --nl-text-primary: #f1f5f9;
+  --nl-text-secondary: #94a3b8;
+  --nl-text-muted: #64748b;
+  --nl-accent: #38bdf8;
+  --nl-accent-soft: rgba(56, 189, 248, 0.14);
+  --nl-success: #22c55e;
+  --nl-warning: #f59e0b;
+  --nl-danger: #ef4444;
+  --nl-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark;
+  --el-bg-color: #111827;
+  --el-bg-color-overlay: #172135;
+  --el-fill-color-blank: #111827;
+  --el-fill-color-light: #1e293b;
+  --el-border-color: #263349;
+  --el-border-color-light: #1e293b;
+  --el-text-color-primary: #f1f5f9;
+  --el-text-color-regular: #cbd5e1;
+  --el-text-color-secondary: #94a3b8;
+  --el-color-primary: #38bdf8;
+}
+
+html.light {
+  --nl-bg-canvas: #f3f6fb;
+  --nl-bg-surface: #ffffff;
+  --nl-bg-elevated: #f8fafc;
+  --nl-bg-sidebar: #0f172a;
+  --nl-bg-terminal: #0f172a;
+  --nl-border: #e2e8f0;
+  --nl-border-strong: #cbd5e1;
+  --nl-text-primary: #0f172a;
+  --nl-text-secondary: #475569;
+  --nl-text-muted: #64748b;
+  --nl-accent: #0284c7;
+  --nl-accent-soft: rgba(2, 132, 199, 0.12);
+  --nl-success: #16a34a;
+  --nl-warning: #d97706;
+  --nl-danger: #dc2626;
+  --nl-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  color-scheme: light;
+}
