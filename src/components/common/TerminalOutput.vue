@@ -50,7 +50,7 @@ async function copyAll() {
     </div>
     <div ref="bodyRef" class="terminal-body mono">
       <div v-if="lines.length === 0" class="terminal-empty">
-        点击“立即执行”后，Windows 原生命令标准输出与错误输出将实时显示在此处。
+        点击“一键执行”后，Windows 原生命令标准输出与错误输出将实时显示在此处。
       </div>
       <div
         v-for="(line, idx) in lines"
