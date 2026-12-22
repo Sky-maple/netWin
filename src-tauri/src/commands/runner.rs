@@ -195,32 +195,39 @@ pub async fn execute_diagnostic(
 
     let mut timed_out = false;
     let mut cancelled = false;
+    let mut need_kill = false;
     let mut exit_code: Option<i32> = None;
 
-    let wait_future = child.wait();
-    tokio::pin!(wait_future);
+    {
+        let wait_future = child.wait();
+        tokio::pin!(wait_future);
 
-    let deadline = Duration::from_secs(validated.timeout_secs);
-    tokio::select! {
-        res = timeout(deadline, &mut wait_future) => {
-            match res {
-                Ok(Ok(status)) => {
-                    exit_code = status.code();
-                }
-                Ok(Err(e)) => {
-                    tasks.unregister(&exec_id).await;
-                    return Err(AppError::Process(e.to_string()));
-                }
-                Err(_) => {
-                    timed_out = true;
-                    let _ = child.kill().await;
+        let deadline = Duration::from_secs(validated.timeout_secs);
+        tokio::select! {
+            res = timeout(deadline, &mut wait_future) => {
+                match res {
+                    Ok(Ok(status)) => {
+                        exit_code = status.code();
+                    }
+                    Ok(Err(e)) => {
+                        tasks.unregister(&exec_id).await;
+                        return Err(AppError::Process(e.to_string()));
+                    }
+                    Err(_) => {
+                        timed_out = true;
+                        need_kill = true;
+                    }
                 }
             }
+            _ = &mut cancel_rx => {
+                cancelled = true;
+                need_kill = true;
+            }
         }
-        _ = &mut cancel_rx => {
-            cancelled = true;
-            let _ = child.kill().await;
-        }
+    }
+
+    if need_kill {
+        let _ = child.kill().await;
     }
 
     tasks.unregister(&exec_id).await;
