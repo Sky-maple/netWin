@@ -403,14 +403,16 @@ export const COMMAND_GUIDES: CommandGuide[] = [
       '精确测试目标服务器指定 TCP 端口（如 80、443、5432、3389）是否可达',
       '替代老旧的 telnet 客户端检测端口连通性',
     ],
-    syntax: 'Test-NetConnection -ComputerName <host> [-Port <port>] [-DiagnoseRouting]',
+    syntax: 'Test-NetConnection -ComputerName <host> [-Port <port> | -DiagnoseRouting] [-InformationLevel Detailed]',
     params: [
       { flag: '-ComputerName', description: '目标主机名或 IP 地址' },
-      { flag: '-Port', description: '目标 TCP 端口号 (1~65535)' },
-      { flag: '-DiagnoseRouting', description: '同时输出路由诊断与源地址选择信息' },
+      { flag: '-Port', description: '目标 TCP 端口号 (1~65535)，不能与 -DiagnoseRouting 同时使用' },
+      { flag: '-DiagnoseRouting', description: '仅输出路由诊断与源地址选择信息（与 -Port 互斥）' },
+      { flag: '-InformationLevel Detailed', description: '输出详细网卡、源 IP (SourceAddress) 与下一跳路由信息' },
     ],
     examples: [
-      { cmd: 'Test-NetConnection -ComputerName 223.5.5.5 -Port 53', note: '测试 DNS 服务器 TCP 53 端口握手是否成功' },
+      { cmd: 'Test-NetConnection -ComputerName 223.5.5.5 -Port 53 -InformationLevel Detailed', note: '同时查看端口连通性、源 IP 与下一跳网关' },
+      { cmd: 'Test-NetConnection -ComputerName 10.6.104.64 -DiagnoseRouting', note: '单独诊断访问目标 IP 的路由选路决策' },
     ],
     outputGuide: [
       'TcpTestSucceeded : True 表示 TCP 三次握手成功，目标服务监听正常且路径放行。',

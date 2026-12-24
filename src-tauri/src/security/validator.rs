@@ -553,6 +553,11 @@ pub fn build_validated_command(req: &DiagnosticRequest) -> AppResult<ValidatedCo
             port,
             diagnose_routing,
         } => {
+            if port.is_some() && *diagnose_routing {
+                return Err(AppError::Validation(
+                    "PowerShell Test-NetConnection 中 -Port 与 -DiagnoseRouting 属于互斥参数集，请分开使用（带端口时默认附带 -InformationLevel Detailed 查看源 IP 与下一跳）".into(),
+                ));
+            }
             let host = validate_host_or_ip(target)?;
             let mut ps_parts = vec![
                 "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8".to_string(),
@@ -571,7 +576,8 @@ pub fn build_validated_command(req: &DiagnosticRequest) -> AppResult<ValidatedCo
                 ps_parts[1].push_str(" -DiagnoseRouting");
                 display_cmd.push_str(" -DiagnoseRouting");
             }
-            ps_parts[1].push_str(" | Format-List");
+            ps_parts[1].push_str(" -InformationLevel Detailed | Format-List");
+            display_cmd.push_str(" -InformationLevel Detailed");
 
             let script = ps_parts.join("; ");
             Ok(ValidatedCommand {
@@ -693,6 +699,19 @@ mod tests {
         assert!(matches!(
             build_validated_command(&req),
             Err(AppError::ConfirmationRequired(_))
+        ));
+    }
+
+    #[test]
+    fn rejects_mutually_exclusive_tnc_port_and_diagnose_routing() {
+        let req = DiagnosticRequest::TestNetConnection {
+            target: "10.6.104.64".into(),
+            port: Some(8090),
+            diagnose_routing: true,
+        };
+        assert!(matches!(
+            build_validated_command(&req),
+            Err(AppError::Validation(_))
         ));
     }
 }

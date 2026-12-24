@@ -211,7 +211,7 @@ const previewCommandText = computed(() => {
     case 'netstat':
       return `netstat -a${req.numeric ? 'n' : ''}${req.show_pid ? 'o' : ''}${req.proto !== 'all' ? ` -p ${req.proto.toUpperCase()}` : ''}`
     case 'test_net_connection':
-      return `Test-NetConnection -ComputerName ${req.target}${req.port ? ` -Port ${req.port}` : ''}${req.diagnose_routing ? ' -DiagnoseRouting' : ''}`
+      return `Test-NetConnection -ComputerName ${req.target}${req.port ? ` -Port ${req.port}` : ''}${req.diagnose_routing ? ' -DiagnoseRouting' : ''} -InformationLevel Detailed`
     case 'get_net_tcp_connection':
       return `Get-NetTCPConnection${req.state_filter ? ` -State ${req.state_filter}` : ''}${req.local_port ? ` -LocalPort ${req.local_port}` : ''}`
     case 'get_net_ip_configuration':
@@ -445,11 +445,21 @@ onMounted(() => {
                 <el-form-item label="目标主机或 IP">
                   <el-input v-model="form.tncTarget" />
                 </el-form-item>
-                <el-form-item label="TCP 端口 (可选)">
-                  <el-input-number v-model="form.tncPort" :min="1" :max="65535" placeholder="如 80 / 5432" />
+                <el-form-item label="TCP 端口 (与路由诊断互斥)">
+                  <el-input-number
+                    v-model="form.tncPort"
+                    :min="1"
+                    :max="65535"
+                    placeholder="如 80 / 8090"
+                    :disabled="form.tncDiagnoseRouting"
+                  />
                 </el-form-item>
-                <el-form-item label="路由选路诊断">
-                  <el-switch v-model="form.tncDiagnoseRouting" active-text="-DiagnoseRouting" />
+                <el-form-item label="纯路由选路诊断">
+                  <el-switch
+                    v-model="form.tncDiagnoseRouting"
+                    active-text="-DiagnoseRouting"
+                    @change="(val: string | number | boolean) => { if (val) form.tncPort = undefined }"
+                  />
                 </el-form-item>
               </div>
             </template>
